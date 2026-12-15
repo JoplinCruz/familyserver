@@ -116,10 +116,10 @@ app.post("/upload", (req, res) => {
     }
 
     try {
-        let saved_secrets = fs.writeFileSync(path.join(__dirname, "public", "data", "secrets.json"), JSON.stringify(uploaded_secrets, null, 2));
+        fs.writeFileSync(path.join(__dirname, "public", "data", "secrets.json"), JSON.stringify(uploaded_secrets, null, 2));
         res.json({ message: `secrets upload successful` });
     } catch (error) {
-        res.json({ message: "server error", secrets: uploaded_secrets, path: __dirname});
+        res.json({ message: "server error"});
     }
 });
 
