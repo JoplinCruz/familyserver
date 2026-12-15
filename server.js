@@ -97,7 +97,7 @@ app.post("/upload", (req, res) => {
     const uploaded_secrets = JSON.parse(req.body.secrets);
 
     if (user.name !== process.env.USERNAME || user.password !== process.env.PASSWORD) {
-        res.json({ message: "server error"});
+        res.json({ message: "server error", user, uploaded_secrets});
         return;
     }
 
