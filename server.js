@@ -2,6 +2,7 @@
 import express from "express";
 import path from "node:path";
 import fs from "node:fs";
+import multer from "multer";
 // import secrets from "./public/data/secrets.json" with { type: "json" };
 const __dirname = import.meta.dirname;
 
@@ -17,6 +18,14 @@ const app = express();
 app.set("views", path.join(__dirname, "public", "views"));
 app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname, "public", "src")));
+
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, "public/data/");
+    }
+});
+const upload = multer({ storage: storage });
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -92,7 +101,7 @@ app.get("/", (req, res) => {
     }
 });
 
-app.post("/upload", (req, res) => {
+app.post("/upload", upload.single("secrets"), (req, res) => {
     const user = JSON.parse(req.body.user);
     const uploaded_secrets = JSON.parse(req.body.secrets);
 
