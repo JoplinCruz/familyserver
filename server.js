@@ -21,7 +21,7 @@ app.use(express.static(path.join(__dirname, "public", "src")));
 
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
-        cb(null, "public/data/");
+        cb(null, path.join(__dirname, "public", "data"));
     }
 });
 const upload = multer({ storage: storage });
