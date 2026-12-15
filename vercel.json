@@ -12,14 +12,14 @@
     ],
     "routes": [
         {
-            "src": "/",
+            "src": "/(.*)",
             "dest": "/server.js",
             "headers": {
                 "Access-Control-Allow-Origin": "*"
             }
         },
         {
-            "src": "/upload",
+            "src": "/upload/(.*)",
             "dest": "server.js",
             "methods": [
                 "GET",
