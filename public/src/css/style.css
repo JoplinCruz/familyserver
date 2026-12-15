@@ -1,7 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Fontdiner+Swanky&family=Handlee&family=Irish+Grover&family=Sue+Ellen+Francisco&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Dancing+Script:wght@400..700&family=Jost:ital,wght@0,100..900;1,100..900&family=Lexend+Zetta:wght@100..900&family=Mountains+of+Christmas:wght@400;700&display=swap');
+
 body {
-    font-family: "Sue Ellen Francisco";
+    font-family: "Dancing Script";
+    font-weight: 700;
     font-size: 1.8rem;
     color: floralwhite;
     width: 100%;
@@ -11,7 +14,7 @@ body {
     align-items: center;
     justify-content: center;
     background-color: rgb(58, 10, 10);
-    background-image: url("../imgs/christmas-16.jpg");
+    background-image: url("../imgs/christmas-14.jpg");
     background-repeat: no-repeat;
     background-size: cover;
     background-position-x: center;
@@ -19,24 +22,30 @@ body {
 
 .frame {
     position: relative;
-    width: 24rem;
-    height: 24rem;
+    width: 22rem;
+    height: 100vh;
     background-color: #00000016;
     backdrop-filter: blur(1.3rem);
-    border: .2rem solid rgba(240, 255, 255, 0.13);
-    border-radius: 3rem;
+    border: solid rgba(240, 255, 255, 0.13);
+    border-width: 0 0.2rem;
     text-align: center;
 }
 
 .title {
-    font-family: "Irish Grover";
-    font-size: 1.7rem;
+    font-family: "Lexend Zetta"; /* "Irish Grover" */
+    font-size: 1.4rem;
     letter-spacing: .3rem;
     filter: drop-shadow(.2rem .2rem .7rem #000);
 }
 
 .friend {
-    font-family: "Bree Serif";
+    font-family: "Jost";
     font-size: 1.8rem;
     letter-spacing: .3rem;
+}
+
+.photography {
+    width: 20rem;
+    border-radius: 50%;
+    border: .2rem solid rgba(240, 255, 255, 0.13);
 }

@@ -1,32 +1,19 @@
 {
-  "name": "family",
+  "name": "friendserver",
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
-  "type": "commonjs",
+  "type": "module",
   "license": "AGPL-version-3.0",
-  "private": false,
-  "engines": {
-    "node": "^22.11.0",
-    "npm": "^10.9.0"
-  },
-  "homepage": "",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/JoplinCruz/family.git"
-  },
-  "bugs": "",
-  "keywords": [],
   "author": {
     "name": "Joplin Hendrix da Silva Cruz",
     "email": "joplin.da.cruz@gmail.com",
     "url": "https://github.com/JoplinCruz"
   },
-  "contributors": [],
   "scripts": {
     "start": "node --watch --env-file=.env server.js",
     "dev": "node --watch --env-file=.env server.js",
-    "test": ""
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
     "ejs": "^3.1.10",

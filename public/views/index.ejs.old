@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Família Buscapé</title>
+</head>
+
+<body>
+    <div class="frame">
+        <header>
+            <div class="title">
+                <h1>
+                    <div>Família</div>
+                    <div>Buscapé</div>
+                </h1>
+            </div>
+        </header>
+        <main>
+            <div class="text">
+                <p>
+                    <%=message%>
+                </p>
+            </div>
+            <div class="friend">
+                <h2>
+                    <%=friend%>
+                </h2>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
