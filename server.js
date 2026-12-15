@@ -22,6 +22,9 @@ app.use(express.static(path.join(__dirname, "public", "src")));
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
         cb(null, path.join(__dirname, "public", "data"));
+    },
+    filename: function (req, file, cb) {
+        cb(null, file.originalname);
     }
 });
 const upload = multer({ storage: storage });
@@ -103,7 +106,7 @@ app.get("/", (req, res) => {
 
 app.post("/upload", upload.single("secrets"), (req, res) => {
     const user = JSON.parse(req.body.user);
-    const uploaded_secrets = JSON.parse(req.body.secrets);
+    const secrets = JSON.parse(req.body.secrets);
 
     if (user.name !== process.env.USERNAME || user.password !== process.env.PASSWORD) {
         res.json({ message: "server error"});
@@ -111,13 +114,13 @@ app.post("/upload", upload.single("secrets"), (req, res) => {
     }
 
     // check if uploaded_secrets is an object array
-    if (!Array.isArray(uploaded_secrets)) {
+    if (!Array.isArray(secrets)) {
         res.json({ message: "wrong list type"});
         return;
     }
 
     // check data content
-    for (let friend of uploaded_secrets) {
+    for (let friend of secrets) {
         if (!friend.name.match(/\w/g) || typeof friend.secret !== "object") {
             res.json({ message: "wrong list type"});
             return;
@@ -125,7 +128,7 @@ app.post("/upload", upload.single("secrets"), (req, res) => {
     }
 
     try {
-        fs.writeFileSync(path.join(__dirname, "public", "data", "secrets.json"), JSON.stringify(uploaded_secrets, null, 2));
+        fs.writeFileSync(path.join(__dirname, "public", "data", "secrets.json"), JSON.stringify(secrets, null, 2));
         res.json({ message: `secrets upload successful` });
     } catch (error) {
         res.json({ message: "server error"});
