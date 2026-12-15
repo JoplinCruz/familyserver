@@ -126,3 +126,5 @@ app.post("/upload", (req, res) => {
 app.listen(port, () => {
     console.log("Server is listening...");
 });
+
+export default app;
