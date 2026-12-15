@@ -97,7 +97,7 @@ app.post("/upload", (req, res) => {
     const uploaded_secrets = JSON.parse(req.body.secrets);
 
     if (user.name !== process.env.USERNAME || user.password !== process.env.PASSWORD) {
-        res.json({ message: "server error", user, uploaded_secrets});
+        res.json({ message: "server error"});
         return;
     }
 
@@ -116,6 +116,7 @@ app.post("/upload", (req, res) => {
     }
 
     try {
+        console.log({uploaded_secrets}, dirname);
         let saved_secrets = fs.writeFileSync(path.join(__dirname, "public", "data", "secrets.json"), JSON.stringify(uploaded_secrets, null, 2));
         res.json({ message: `secrets upload successful` });
     } catch (error) {
